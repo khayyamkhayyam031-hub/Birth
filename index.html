@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Beautiful!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-overlay"></div>
+    <div class="floating-hearts"></div>
+
+    <!-- Section 1: Landing Page -->
+    <section id="landing" class="active-section">
+        <div class="content-wrapper">
+            <h1 class="main-title">Happy Birthday,<br>Beautiful!</h1>
+            <p class="subtitle">I have a little surprise for you...</p>
+            <button class="btn-primary" onclick="nextSection('letter')">Open Gift 🎁</button>
+        </div>
+    </section>
+
+    <!-- Section 2: Love Letter -->
+    <section id="letter" class="hidden-section">
+        <div class="content-wrapper">
+            <h2>My Birthday Princess</h2>
+            <div class="letter-content">
+                <p>To the girl who lights up my world,</p>
+                <p>Happy Birthday! I wanted to do something special to show you just how much you mean to me. You are the most amazing person I know, and I'm so lucky to call you mine.</p>
+                <p>I hope this little digital journey makes you smile as much as you make me smile every single day.</p>
+                <p class="signature">With all my love,<br>Your BF</p>
+            </div>
+            <button class="btn-primary" onclick="nextSection('cake')">Continue ❤️</button>
+        </div>
+    </section>
+
+    <!-- Section 3: Cake Time -->
+    <section id="cake" class="hidden-section">
+        <div class="content-wrapper">
+            <h2>It's Cake Time!</h2>
+            <p>Make a wish and cut the cake!</p>
+            
+            <div class="cake-container" onclick="cutCake()">
+                <div class="cake">
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+                <div class="knife" id="knife">🔪</div>
+            </div>
+
+            <div id="wish-container" class="hidden-element">
+                <input type="text" id="wish-input" placeholder="Type your wish here...">
+                <button class="btn-secondary" onclick="makeWish()">I made my wish! ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Playlist -->
+    <section id="playlist" class="hidden-section">
+        <div class="content-wrapper">
+            <h2>Birthday Vibes</h2>
+            <p>Some tunes for your special day 🎶</p>
+            
+            <div class="music-player">
+                <div class="album-art">
+                    <div class="vinyl-record"></div>
+                </div>
+                <div class="song-info">
+                    <h3>Our Song</h3>
+                    <p>The Romantic Artist</p>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" onclick="toggleMusic()">▶️</button>
+                </div>
+                <!-- Hidden audio element for demo purposes -->
+                <audio id="bg-music" loop>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+                </audio>
+            </div>
+
+            <button class="btn-primary" onclick="nextSection('cards')">Next Surprise ➡️</button>
+        </div>
+    </section>
+
+    <!-- Section 5: Wishes Cards -->
+    <section id="cards" class="hidden-section">
+        <div class="content-wrapper">
+            <h2>Pick a Card</h2>
+            <p>Tap to reveal a message!</p>
+            
+            <div class="cards-grid">
+                <div class="card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">💌</div>
+                        <div class="card-back">You are beautiful inside and out.</div>
+                    </div>
+                </div>
+                <div class="card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">💖</div>
+                        <div class="card-back">I love your smile.</div>
+                    </div>
+                </div>
+                <div class="card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">🎂</div>
+                        <div class="card-back">Best year yet!</div>
+                    </div>
+                </div>
+                <div class="card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">👑</div>
+                        <div class="card-back">My Queen forever.</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="nextSection('final')">One Last Thing...</button>
+        </div>
+    </section>
+
+    <!-- Section 6: Final Letter -->
+    <section id="final" class="hidden-section">
+        <div class="content-wrapper">
+            <h2>To Another Year of Us</h2>
+            <div class="letter-content final-letter">
+                <p>I can't wait to see what this year brings for you. I promise to be there by your side, cheering you on, loving you, and making more memories together.</p>
+                <p>Have the happiest birthday, my love.</p>
+            </div>
+            <div class="envelope-seal">
+                <div class="seal">❤️</div>
+            </div>
+            <p class="footer-text">Forever Yours.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
